@@ -154,6 +154,19 @@ async function handleTool(name, args, meta) {
     const port = await ensurePanelServer();
     const url = panelUrl();
     const panel = await openPanelTab();
+
+    // When the app cannot open the tab itself the agent needs the URL so it
+    // can point the user at the panel.
+    const notes = [];
+    if (!panel || !panel.ok) {
+      notes.push(
+        `The panel is served at ${url}. Open it in a Codex browser tab and tell the user the URL.`
+      );
+    }
+    if (documentPath) {
+      notes.push(`The full plan document is at ${documentPath}.`);
+    }
+
     return textResult({
       ok: true,
       threadId,
@@ -162,6 +175,7 @@ async function handleTool(name, args, meta) {
       panelUrl: url,
       panelOpened: Boolean(panel && panel.ok),
       panelError: panel && panel.error ? panel.error : null,
+      notes: notes.join(' '),
       plan: entry.plan
     });
   }

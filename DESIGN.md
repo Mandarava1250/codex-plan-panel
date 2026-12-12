@@ -40,6 +40,26 @@ the plain text editor. The markdown viewer renders the document and exposes a
 source toggle (`onShowSource`), so the file is shown as a formatted document by
 default and not as raw Markdown source.
 
+The classification is explicit in the app's file editor resolver:
+
+```js
+getTextFileEditor(path) {
+  const kind = classify(path);
+  if (kind === "markdown") return { kind: "markdown" };
+  if (kind === "plain-text") return { kind: "pierre", language: "text" };
+  ...
+}
+```
+
+`kind: "pierre"` is the raw source editor; `kind: "markdown"` is a separate
+tab kind rendered through the Codex page renderer (`M.xU`, which takes a
+`pageId`). A `.md` file therefore opens as a rendered document, and the
+`onShowSource` prop on the tab is what toggles to the raw source.
+
+The extension mapping agrees: `.md` is not in the artifact-extension table
+(`csv`, `docx`, `ipynb`, `pdf`, `pptx`, `tex`, `tsv`, `xlsx`), so a Markdown
+file is classified by its mime type rather than by an artifact type.
+
 This is why `server/plan-document.js` writes the plan as Markdown and the
 `open_in_codex` call targets that file, instead of shipping a bespoke HTML
 window for the full-plan view.
