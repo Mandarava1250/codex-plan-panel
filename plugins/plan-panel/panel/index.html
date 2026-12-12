@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self' 'unsafe-inline'; script-src 'self'; img-src 'self' data:; connect-src 'self';" />
+    <title>Plan Panel</title>
+    <link rel="stylesheet" href="panel.css" />
+  </head>
+  <body>
+    <div class="panel" id="panel">
+      <header class="titlebar" id="titlebar">
+        <div class="titlebar-left">
+          <span class="title">当前任务</span>
+          <span class="counts" id="counts">0/0 已完成</span>
+        </div>
+        <div class="titlebar-right">
+          <button class="icon-btn" id="collapse-btn" type="button" title="折叠" aria-label="折叠">
+            <svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true">
+              <path d="M4 6.5 8 10.5 12 6.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+          </button>
+        </div>
+      </header>
+
+      <section class="content" id="content">
+        <p class="explanation" id="explanation" hidden></p>
+        <ol class="steps" id="steps"></ol>
+        <p class="empty" id="empty">暂无任务</p>
+        <p class="hidden-note" id="hidden-note" hidden></p>
+      </section>
+
+      <footer class="footer">
+        <button class="full-plan-btn" id="full-plan-btn" type="button" disabled>
+          查看完整计划
+        </button>
+      </footer>
+    </div>
+
+    <script src="panel.js"></script>
+  </body>
+</html>

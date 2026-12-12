@@ -1,0 +1,117 @@
+/* ChatGPT design tokens.
+ *
+ * These mirror the token vocabulary the Codex desktop app itself uses
+ * (--gray-*, --alpha-*, --app-color-*) so the panel reads as part of the app
+ * rather than a foreign overlay. The scales below are copied from the app's
+ * own stylesheet definitions.
+ */
+
+:root {
+  color-scheme: light dark;
+
+  /* Neutral scale */
+  --gray-0: light-dark(#fff, #0d0d0d);
+  --gray-25: light-dark(#fcfcfc, #101010);
+  --gray-50: light-dark(#f9f9f9, #131313);
+  --gray-75: light-dark(#f3f3f3, #161616);
+  --gray-100: light-dark(#ededed, #181818);
+  --gray-150: light-dark(#dfdfdf, #1c1c1c);
+  --gray-200: light-dark(#cdcdcd, #212121);
+  --gray-250: light-dark(#b9b9b9, #282828);
+  --gray-300: light-dark(#afafaf, #303030);
+  --gray-350: light-dark(#9f9f9f, #393939);
+  --gray-400: light-dark(#8f8f8f, #414141);
+  --gray-450: light-dark(#767676, #4f4f4f);
+  --gray-500: light-dark(#5d5d5d, #767676);
+  --gray-550: light-dark(#4f4f4f, #9f9f9f);
+  --gray-600: light-dark(#414141, #b9b9b9);
+  --gray-650: light-dark(#393939, #cdcdcd);
+  --gray-700: light-dark(#303030, #dfdfdf);
+  --gray-750: light-dark(#282828, #ededed);
+  --gray-800: light-dark(#212121, #f3f3f3);
+  --gray-850: light-dark(#1c1c1c, #f9f9f9);
+  --gray-900: light-dark(#181818, #fcfcfc);
+  --gray-950: light-dark(#131313, #fff);
+  --gray-1000: light-dark(#0d0d0d, #fff);
+
+  /* Alpha scale for translucent surfaces */
+  --alpha-01: light-dark(#0d0d0d03, #ffffff03);
+  --alpha-02: light-dark(#0d0d0d05, #ffffff05);
+  --alpha-04: light-dark(#0d0d0d0a, #ffffff0a);
+  --alpha-05: light-dark(#0d0d0d0d, #ffffff0d);
+  --alpha-06: light-dark(#0d0d0d0f, #ffffff0f);
+  --alpha-08: light-dark(#0d0d0d14, #ffffff14);
+  --alpha-10: light-dark(#0d0d0d1a, #ffffff1a);
+  --alpha-12: light-dark(#0d0d0d1f, #ffffff1f);
+  --alpha-15: light-dark(#0d0d0d26, #ffffff26);
+  --alpha-16: light-dark(#0d0d0d29, #ffffff29);
+  --alpha-20: light-dark(#0d0d0d33, #ffffff33);
+  --alpha-25: light-dark(#0d0d0d40, #ffffff40);
+  --alpha-30: light-dark(#0d0d0d4d, #ffffff4d);
+  --alpha-35: light-dark(#0d0d0d59, #ffffff59);
+  --alpha-40: light-dark(#0d0d0d66, #ffffff66);
+  --alpha-50: light-dark(#0d0d0d80, #ffffff80);
+  --alpha-60: light-dark(#0d0d0d99, #ffffff99);
+  --alpha-70: light-dark(#0d0d0db3, #ffffffb3);
+
+  /* Semantic surfaces, following the app's --app-color-* naming.
+   *
+   * These are written as flat light-dark() calls rather than referencing the
+   * scales above: nesting light-dark() inside light-dark() does not resolve
+   * the way the app's own stylesheet expects.
+   */
+  --app-color-background-surface: light-dark(#fff, #181818);
+  --app-color-background-surface-under: light-dark(#f9f9f9, #000);
+  --app-color-background-elevated-primary: light-dark(#fff, #212121);
+  --app-color-background-elevated-tertiary: light-dark(#f3f3f3, #212121);
+  --app-color-background-button-secondary: light-dark(#ededed, #212121);
+  --app-color-background-button-secondary-hover: light-dark(#dfdfdf, #282828);
+  --app-color-background-accent-soft: light-dark(#0d0d0d0d, #ffffff14);
+  --app-color-background-accent-ghost-hover: light-dark(#0d0d0d0d, #ffffff14);
+
+  --app-color-text-foreground: light-dark(#0d0d0d, #fff);
+  --app-color-text-secondary: light-dark(#5d5d5d, #afafaf);
+  --app-color-text-tertiary: light-dark(#8f8f8f, #afafaf);
+  --app-color-text-accent: light-dark(#004099, #a6ccff);
+
+  --app-color-border-default: light-dark(#0d0d0d1a, #ffffff29);
+  --app-color-border-heavy: light-dark(#0d0d0d33, #ffffff40);
+  --app-color-border-light: light-dark(#0d0d0d0f, #ffffff14);
+
+  /* Accent uses the app's blue accent family */
+  --app-color-accent: light-dark(#3566f0, #81a6f9);
+  --app-color-accent-hover: light-dark(#254638, #8fffad);
+
+  /* Typography scale, matching the app's type ramp */
+  --font-sans: -apple-system, BlinkMacSystemFont, 'Segoe UI Variable Text', 'Segoe UI',
+    'PingFang SC', 'Microsoft YaHei', 'Noto Sans SC', sans-serif;
+  --font-mono: 'SF Mono', 'Cascadia Mono', 'JetBrains Mono', Consolas, monospace;
+
+  --text-xs: 11px;
+  --text-sm: 12px;
+  --text-base: 13px;
+  --text-md: 14px;
+  --text-lg: 16px;
+
+  /* Spacing rhythm */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+
+  --radius-sm: 6px;
+  --radius-md: 8px;
+  --radius-lg: 12px;
+  --radius-xl: 16px;
+
+  --shadow-panel: 0 8px 32px light-dark(rgba(0, 0, 0, 0.12), rgba(0, 0, 0, 0.5));
+  --shadow-raised: 0 2px 8px light-dark(rgba(0, 0, 0, 0.08), rgba(0, 0, 0, 0.4));
+}
+
+/* The app resolves light/dark from the OS appearance by default. */
+@media (prefers-color-scheme: dark) {
+  :root {
+    color-scheme: dark;
+  }
+}

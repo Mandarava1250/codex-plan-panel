@@ -1,0 +1,36 @@
+{
+  "name": "plan-panel",
+  "version": "1.0.0",
+  "description": "Show the agent's plan in a panel hosted by the Codex desktop app, striking through steps as they complete and opening the full plan in the display-tabs sidebar.",
+  "author": {
+    "name": "Loren"
+  },
+  "license": "MIT",
+  "keywords": [
+    "plan",
+    "plan panel",
+    "todo",
+    "progress",
+    "floating window",
+    "checklist"
+  ],
+  "skills": "./skills/",
+  "mcpServers": "./.mcp.json",
+  "interface": {
+    "displayName": "Plan Panel",
+    "shortDescription": "Track the agent's plan inside Codex.",
+    "longDescription": "Publishes the agent's plan into a panel hosted by the Codex desktop app itself. Long plans are summarized in the panel, completed steps are struck through while staying visible, and the bottom button opens the complete plan as a rendered document in the Codex display-tabs sidebar.",
+    "developerName": "Loren",
+    "category": "Productivity",
+    "capabilities": [
+      "Interactive",
+      "Read",
+      "Write"
+    ],
+    "defaultPrompt": [
+      "Show my plan in a panel and keep it updated as I work.",
+      "Publish this task's steps to the plan panel.",
+      "Open the plan panel."
+    ]
+  }
+}
