@@ -100,8 +100,24 @@ function createServer() {
 
       codexTabs
         .openFileInCodex(documentPath, data.threadId)
-        .then(() => sendJson(res, { ok: true, documentPath }))
+        .then(() => sendJson(res, { ok: true, documentPath, opened: true }))
         .catch((error) => sendJson(res, { ok: false, error: error.message, documentPath }));
+      return;
+    }
+
+    // The plan document path, so the panel can link to it. The Codex file
+    // manager renders the Markdown as a document rather than as source.
+    if (url.pathname === '/api/plan-document') {
+      const data = readPanelData();
+      if (!data.threadId) {
+        sendJson(res, { ok: false, error: 'No plan is published.' });
+        return;
+      }
+
+      const entry = store.getPlan(data.threadId);
+      const cwd = resolveThreadCwd(data.threadId);
+      const documentPath = entry ? writePlanDocument(entry, cwd ? { cwd } : {}) : planFilePath({});
+      sendJson(res, { ok: true, documentPath });
       return;
     }
 

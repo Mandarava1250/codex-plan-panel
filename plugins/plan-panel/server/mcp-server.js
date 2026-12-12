@@ -151,12 +151,17 @@ async function handleTool(name, args, meta) {
   if (name === 'plan_set') {
     const entry = store.setPlan(threadId, args.plan, args.explanation);
     const documentPath = syncPlanDocument(entry);
+    const port = await ensurePanelServer();
+    const url = panelUrl();
+    const panel = await openPanelTab();
     return textResult({
       ok: true,
       threadId,
       steps: entry.plan.length,
       documentPath,
-      panel: 'opening',
+      panelUrl: url,
+      panelOpened: Boolean(panel && panel.ok),
+      panelError: panel && panel.error ? panel.error : null,
       plan: entry.plan
     });
   }
@@ -242,9 +247,14 @@ async function handleTool(name, args, meta) {
     const documentPath = syncPlanDocument(entry) || planFilePath({});
     try {
       await codexTabs.openFileInCodex(documentPath, threadId);
-      return textResult({ ok: true, threadId, documentPath });
+      return textResult({ ok: true, threadId, documentPath, opened: true });
     } catch (error) {
-      return textResult({ ok: false, error: error.message, documentPath });
+      return textResult({
+        ok: false,
+        error: error.message,
+        documentPath,
+        hint: 'Open the document from the panel link; the Codex file manager renders it in reading mode.'
+      });
     }
   }
 

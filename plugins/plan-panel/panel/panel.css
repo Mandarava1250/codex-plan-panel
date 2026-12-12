@@ -248,6 +248,22 @@ button {
   cursor: default;
 }
 
+.document-link {
+  display: block;
+  margin-top: var(--space-2);
+  font-size: var(--text-sm);
+  color: var(--app-color-text-accent);
+  text-decoration: none;
+}
+
+.document-link:hover {
+  text-decoration: underline;
+}
+
+.document-link[hidden] {
+  display: none;
+}
+
 .panel.collapsed .content,
 .panel.collapsed .footer {
   display: none;

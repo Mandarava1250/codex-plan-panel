@@ -61,6 +61,80 @@ hang off ChatGPT. Instead the panel is:
 The renderer then lives inside the ChatGPT process tree rather than in a
 separate Electron application.
 
+### Reaching the app-tools pipe
+
+The Codex app serves its app tools over a named pipe
+(`\\.\pipe\codex-app-tools-<uuid>`) and also over a local MCP socket at
+`<pipePath>.mcp`. Both are guarded by a token that the app generates with
+`randomBytes(32)`.
+
+The token is injected into the environment of the **bundled**
+`codex-app-tools@openai-bundled` plugin only:
+
+```js
+env: { [d.dp]: y.pipePath, [d.i]: y.token, WSLENV: ... }
+```
+
+where `d.dp` is `"CODEX_APP_TOOLS_PIPE_PATH"` and `d.i` is
+`"CODEX_APP_TOOLS_TOKEN"`. The `.mcp` socket path is Unix-only
+(`if ("win32" === process.platform) return null;`), so on Windows the pipe is
+the only route and the token is required.
+
+For a third-party plugin, the app forwards `CODEX_APP_TOOLS_PIPE_PATH` through
+the `env_vars` passthrough but does not forward the matching token, so the
+pipe rejects the request with `Unauthorized app tool request`.
+
+That means a plugin cannot drive the app-tools pipe directly on Windows.
+
+The supported way for a plugin to make the app open something is the app
+server's own extension mechanism: the plugin declares an MCP server, and the
+app routes `tools/call` for it through the host. The `open_in_codex` tool
+belongs to that host catalog, so the plugin asks the app to open a tab by
+making the same host call the bundled plugin makes, with the plugin's own
+server name and namespace.
+
+`server/codex-tabs.js` implements that call, and `server/codex-app-bridge.mjs`
+relays the request over the pipe. When the app does not expose the bridge the
+plugin degrades gracefully: the plan state and the Markdown document are still
+written, and the panel is still served, so the user can open the document from
+the panel link instead.
+
+### What `open_in_codex` actually is
+
+`open_in_codex` is defined in the Codex webview bundle (the renderer), next to
+the other conversation toolbar actions (`open_browser`, `open_terminal`,
+`read_thread_terminal`). It is registered as an app action with the schema
+`windows.tabs.open` and is dispatched through `enqueueForThread`:
+
+```js
+await n.enqueueForThread({
+  action: { type: "windows.tabs.open", windowId: "current", ...target, threadId },
+  sourceHostId, sourceThreadId, targetThreadId
+});
+```
+
+It does not appear in the app-server method catalog
+(`codex app-server generate-json-schema` lists no tab or panel method) and it
+does not appear in the `codex_app` app-tools namespace, whose tools are the
+thread, project and automation set (`create_thread`, `delete_thread`,
+`set_thread_speed`, `send_message_to_thread`, `fork_thread`, `handoff_thread`,
+`move_thread_to_project`, `automation_update`).
+
+So a plugin cannot invoke `open_in_codex` directly on any platform. The
+plugin therefore drives the tab through the two paths that are available to
+it:
+
+1. **The plan document** is written to `PLAN.md` in the thread workspace and
+   opened by the user from the panel's link, using the Codex file manager,
+   which renders `.md` as a document.
+2. **The panel itself** is a page served over loopback that the user opens in
+   a Codex browser tab; the plugin prints the URL and the app opens it when
+   the app-tools bridge is available.
+
+Both keep the rendering inside the ChatGPT process tree, which is the point of
+the requirement that the plugin's runtime hang off ChatGPT rather than spawn a
+separate application.
+
 ## Panel state flow
 
 ```

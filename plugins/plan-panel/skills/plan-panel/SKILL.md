@@ -40,6 +40,11 @@ The panel is a Codex tab, so it lives in the app's display-tabs sidebar next to
 the conversation. The user can move it, detach it into its own window, or
 close it like any other tab.
 
+`plan_set` returns `panelUrl`, the loopback address the panel is served on.
+When the app could not open the tab by itself, `panelOpened` is false and
+`panelError` explains why. If the panel did not open, tell the user the URL so
+they can open it in a Codex browser tab.
+
 ## Workflow
 
 ### 1. Publish the plan before you start
@@ -91,7 +96,9 @@ reached stay `pending`.
 The panel's bottom button already opens the complete plan as a rendered
 document in the Codex sidebar. Call `plan_open_full` yourself when the user
 asks to see the whole plan, for example when they want to read it or comment
-on it.
+on it. If the app cannot open the document for you, `plan_open_full` returns
+the document path; pass that back to the user so they can open it from the
+Codex file manager, which renders it as a document rather than as source.
 
 ### 4. Clear the plan when done
 

@@ -88,13 +88,34 @@
   async function openFullPlan() {
     el.fullPlanBtn.disabled = true;
     try {
-      await fetch('/api/open-full-plan', { method: 'POST' });
+      const response = await fetch('/api/open-full-plan', { method: 'POST' });
+      const result = await response.json();
+
+      // When the app cannot open the tab itself, fall back to a link the user
+      // can click; the Codex file manager renders the Markdown as a document.
+      if (!result.opened && result.documentPath) {
+        showDocumentLink(result.documentPath);
+      }
     } catch {
       // Ignore: the user can retry with another click.
     }
     setTimeout(() => {
       el.fullPlanBtn.disabled = false;
     }, 1200);
+  }
+
+  function showDocumentLink(documentPath) {
+    let existing = document.getElementById('document-link');
+    if (!existing) {
+      existing = document.createElement('a');
+      existing.id = 'document-link';
+      existing.className = 'document-link';
+      existing.textContent = '打开完整计划';
+      existing.target = '_blank';
+      el.fullPlanBtn.parentNode.insertBefore(existing, el.fullPlanBtn.nextSibling);
+    }
+    existing.href = `file:///${String(documentPath).replace(/\\/g, '/')}`;
+    existing.hidden = false;
   }
 
   el.collapseBtn.addEventListener('click', () => {
